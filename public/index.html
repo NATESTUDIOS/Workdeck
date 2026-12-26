@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workdeck</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111111"><link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<script>var t=localStorage.getItem('wd-theme');document.documentElement.dataset.theme=t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
+<style>:root{--bg:#f7f7f6;--t:#111}:root[data-theme=dark]{--bg:#0d0d0d;--t:#f4f4f4}body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:var(--bg);color:var(--t);font:500 14px 'Plus Jakarta Sans',system-ui,sans-serif}img{width:76px;height:76px;border-radius:16px;object-fit:cover}progress{width:140px;height:4px;accent-color:var(--t)}button{font:inherit;padding:10px 18px}</style></head><body>
+<img src="/assets/logo.jpg" alt="Workdeck logo"><b>Workdeck</b><progress></progress><p id="m" role="status">Preparing your workspace</p><button id="r" hidden>Retry</button>
+<script>
+const timeout=ms=>new Promise((_,no)=>setTimeout(()=>no(Error('Startup took too long')),ms));
+async function start(){
+ if(!isSecureContext)throw Error('Workdeck must be served over HTTPS');
+ if(!window.indexedDB||!window.DecompressionStream||!crypto.randomUUID||!navigator.serviceWorker)throw Error('This browser is not supported. Update it and try again.');
+ localStorage.setItem('wd-check','1');
+ await new Promise((ok,no)=>{const q=indexedDB.open('wd-probe');q.onsuccess=()=>{q.result.close();ok()};q.onerror=()=>no(Error('Local storage is unavailable. Private browsing may block it.'))});
+ await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;
+ localStorage.setItem('wd-ready','1');location.replace('/home.html')}
+const go=()=>Promise.race([start(),timeout(15000)]).catch(e=>{m.textContent=e.message;r.hidden=false;document.querySelector('progress').hidden=true});
+r.onclick=()=>location.reload();go();
+</script></body></html>

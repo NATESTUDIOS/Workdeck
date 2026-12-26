@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home | Workdeck</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111111"><link rel="icon" href="/assets/logo.jpg"><link rel="apple-touch-icon" href="/assets/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap">
+<script>var t=localStorage.getItem('wd-theme');document.documentElement.dataset.theme=t==='dark'||(!t||t==='system')&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
+<style>
+:root{--bg:#f7f7f6;--s:#fff;--t:#111;--m:#666;--l:#e3e3e1;--a:#1f6f4a;--d:#a62b2b;color-scheme:light}
+:root[data-theme=dark]{--bg:#0d0d0d;--s:#171717;--t:#f4f4f4;--m:#9b9b9b;--l:#2c2c2c;--a:#5fc795;--d:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{font:500 14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}nav,button,header{user-select:none}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+button,.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:40px;padding:7px 13px;border:1px solid var(--l);border-radius:8px;background:var(--s);cursor:pointer;text-decoration:none;color:inherit}
+button:hover,.btn:hover{border-color:var(--m)}button:disabled{opacity:.45;cursor:default}.pri{background:var(--t);color:var(--bg);border-color:var(--t)}.del{color:var(--d)}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{position:fixed;z-index:5;background:var(--s);display:flex;inset:auto 0 0;border-top:1px solid var(--l);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--m);text-decoration:none;padding:5px;border-radius:8px}
+nav a[aria-current]{color:var(--t);background:var(--bg)}.brand{display:none}img.logo{width:36px;height:36px;border-radius:8px;object-fit:cover;border:1px solid var(--l)}
+main{padding:calc(14px + env(safe-area-inset-top)) clamp(12px,4vw,40px) calc(90px + env(safe-area-inset-bottom));max-width:1200px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}h1{font-size:clamp(19px,3vw,26px)}h2{font-size:15px;margin:22px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.muted{color:var(--m);font-size:12.5px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:10px;min-width:0;overflow-wrap:anywhere}
+.card p.d{user-select:text}.id{display:flex;gap:10px;align-items:center}.av{width:40px;height:40px;border-radius:8px;border:1px solid var(--l);display:grid;place-items:center;font-weight:700;object-fit:cover;flex:none}
+.empty{border:1px dashed var(--l);border-radius:10px;padding:32px 16px;text-align:center;display:grid;gap:10px;justify-items:center}
+.drop.over{outline:2px dashed var(--a)}
+dialog{margin:auto;width:min(94vw,440px);max-height:90dvh;padding:18px;background:var(--s);color:var(--t);border:1px solid var(--l);border-radius:12px}dialog::backdrop{background:#0008}
+label{display:grid;gap:4px;margin:10px 0;font-size:13px}input:not([type=radio]),textarea,select{width:100%;min-height:40px;padding:8px;background:var(--bg);border:1px solid var(--l);border-radius:8px}
+progress{width:100%;accent-color:var(--a)}
+#toast{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));margin:auto;max-width:420px;background:var(--t);color:var(--bg);padding:10px 14px;border-radius:8px;display:flex;gap:10px;align-items:center;justify-content:space-between;user-select:text}#toast[hidden]{display:none}#toast button{color:var(--t)}
+#run{position:fixed;z-index:4;inset:0 0 calc(62px + env(safe-area-inset-bottom));display:flex;flex-direction:column;background:var(--s);padding-top:env(safe-area-inset-top)}#run[hidden]{display:none}
+#run div{display:flex;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--l)}#run b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#run iframe{flex:1;border:0;background:#fff;width:100%}
+@media(min-width:800px){nav{inset:0 auto 0 0;width:210px;flex-direction:column;border:0;border-right:1px solid var(--l);padding:16px 10px}nav a{flex:none;flex-direction:row;gap:10px;font-size:14px;padding:10px}.brand{display:flex;gap:10px;align-items:center;font-weight:700;padding:0 8px 18px}main{margin-left:210px;padding-bottom:40px}#run{inset:0 0 0 210px}#toast{bottom:20px}}
+@media(prefers-reduced-motion:no-preference){main{animation:f .18s}@keyframes f{from{opacity:0}}}
+</style></head><body>
+<script>
+const PAGE='home',TITLE='Home',SUB='Your local workspace',ACTIONS=[['create','plus','Create project','pri'],['pick','up','Import ZIP','']];
+
+const VERSION='1.0.0',MAX_ZIP=100e6,MAX_RAW=300e6,MAX_FILES=3000;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const uid=()=>crypto.randomUUID(),fmt=n=>n<1e3?n+' B':n<1e6?(n/1e3).toFixed(1)+' KB':n<1e9?(n/1e6).toFixed(1)+' MB':(n/1e9).toFixed(2)+' GB',when=t=>t?new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'Never';
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{home:'M3 11l9-8 9 8M5 10v10h14V10',projects:'M3 6h6l2 2h10v11H3z',packages:'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10',settings:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',plus:'M12 5v14M5 12h14',up:'M12 16V4M7 9l5-5 5 5M4 20h16',refresh:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',back:'M19 12H5M11 6l-6 6 6 6'}[n]}"/></svg>`;
+
+let dbp;
+const db=()=>dbp||=new Promise((ok,no)=>{const r=indexedDB.open('workdeck',1);r.onupgradeneeded=()=>{r.result.createObjectStore('projects',{keyPath:'id'});r.result.createObjectStore('packages',{keyPath:'id'});r.result.createObjectStore('files')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function tx(stores,fn,mode='readwrite'){const d=await db();return new Promise((ok,no)=>{const t=d.transaction(stores,mode);let out;t.oncomplete=()=>ok(out?.result);t.onabort=t.onerror=()=>no(t.error||Error('Storage operation failed'));out=fn(n=>t.objectStore(n))})}
+const get=(s,k)=>tx([s],o=>o(s).get(k),'readonly'),all=s=>tx([s],o=>o(s).getAll(),'readonly'),put=(s,v)=>tx([s],o=>o(s).put(v));
+const patch=(id,fn)=>tx(['projects'],o=>{const r=o('projects').get(id);r.onsuccess=()=>{if(r.result){fn(r.result);o('projects').put(r.result)}}});
+const range=v=>IDBKeyRange.bound(v+'/',v+'/\uffff');
+
+/* ZIP: central directory parser with path, size and checksum validation */
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^n>>>1:n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const x of b)c=CRC[(c^x)&255]^c>>>8;return ~c>>>0};
+async function readZip(file){
+ if(file.size>MAX_ZIP)throw Error('Package is larger than '+fmt(MAX_ZIP));
+ const buf=await file.arrayBuffer(),v=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;
+ while(e>=0&&e>buf.byteLength-65558&&v.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0||v.getUint32(e,true)!==0x06054b50)throw Error('This is not a valid ZIP file');
+ const count=v.getUint16(e+10,true);let p=v.getUint32(e+16,true),total=0,list=[],seen=new Set;
+ if(count===65535||p===0xffffffff)throw Error('ZIP64 packages are not supported');
+ if(count>MAX_FILES)throw Error('Package has too many files');
+ for(let i=0;i<count;i++){
+  if(v.getUint32(p,true)!==0x02014b50)throw Error('ZIP directory is damaged');
+  const g=o=>v.getUint16(p+o,true),G=o=>v.getUint32(p+o,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+g(28)));
+  const f={name,flags:g(8),method:g(10),crc:G(16),csize:G(20),size:G(24),at:G(42),link:(G(38)>>>16&0xf000)===0xa000};p+=46+g(28)+g(30)+g(32);
+  if(/\\|^\/|^[a-z]:|[\x00-\x1f]/i.test(name)||name.replace(/\/$/,'').split('/').some(s=>s===''||s==='.'||s==='..'))throw Error('Unsafe file path: '+name);
+  if(name.endsWith('/')||/(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$)/.test(name))continue;
+  if(f.link)throw Error('Symbolic links are not allowed: '+name);
+  if(f.flags&1)throw Error('Password-protected ZIPs are not supported');
+  if(f.method!==0&&f.method!==8)throw Error('Unsupported compression in '+name);
+  if(/\.(exe|dll|msi|apk|bat|cmd|scr|com)$/i.test(name))throw Error('Executable files are not allowed: '+name);
+  if(seen.has(name.toLowerCase()))throw Error('Duplicate file: '+name);seen.add(name.toLowerCase());
+  if((total+=f.size)>MAX_RAW)throw Error('Unpacked size is over '+fmt(MAX_RAW));list.push(f);
+ }
+ if(!list.length)throw Error('Package is empty');
+ const root=list[0].name.includes('/')?list[0].name.split('/')[0]+'/':'';
+ if(root&&list.every(f=>f.name.startsWith(root)))list.forEach(f=>f.path=f.name.slice(root.length));else list.forEach(f=>f.path=f.name);
+ const read=async f=>{const s=f.at+30+v.getUint16(f.at+26,true)+v.getUint16(f.at+28,true);let out=u.subarray(s,s+f.csize);
+  if(f.method){const r=new Blob([out]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),parts=[];let n=0;
+   for(;;){const{done,value}=await r.read();if(done)break;if((n+=value.length)>f.size){r.cancel();throw Error('Size mismatch: '+f.path)}parts.push(value)}
+   out=new Uint8Array(await new Blob(parts).arrayBuffer())}
+  if(out.length!==f.size||crc(out)!==f.crc)throw Error('Corrupt file: '+f.path);return out};
+ let meta={};const m=list.find(f=>f.path==='manifest.json');
+ if(m)try{meta=JSON.parse(new TextDecoder().decode(await read(m)))||{}}catch{throw Error('manifest.json is not valid JSON')}
+ const entry=String(meta.entry||meta.entry_point||'index.html').replace(/^\.?\//,'');
+ if(!list.some(f=>f.path===entry&&/\.html?$/i.test(entry)))throw Error('Entry page "'+entry+'" was not found');
+ return{list,read,meta,entry,total}}
+
+const MIME={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',json:'application/json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',ico:'image/x-icon',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',mp3:'audio/mpeg',mp4:'video/mp4',webm:'video/webm',pdf:'application/pdf',txt:'text/plain',csv:'text/csv',xml:'text/xml',wasm:'application/wasm'};
+const mime=p=>MIME[p.split('.').pop().toLowerCase()]||'application/octet-stream';
+
+/* Install is one transaction: it fully succeeds or the old version stays untouched */
+async function install(pkg,info,pid,progress=()=>{}){
+ progress('Validating package',5);const z=await readZip(pkg.blob);
+ const est=await navigator.storage?.estimate?.();if(est?.quota&&est.quota-est.usage<z.total*1.2)throw Error('Not enough storage space');
+ const vid=uid(),files=[];let i=0;
+ for(const f of z.list){files.push([vid+'/'+f.path,new Blob([await z.read(f)],{type:mime(f.path)})]);progress('Extracting files',10+80*++i/z.list.length)}
+ const old=pid&&await get('projects',pid);if(pid&&!old)throw Error('Project no longer exists');
+ let logo=info.logo||old?.logo||'';
+ if(!logo&&z.meta.logo){const x=files.find(f=>f[0]===vid+'/'+z.meta.logo);if(x&&x[1].size<1e6&&x[1].type.startsWith('image/'))logo=await dataURL(x[1])}
+ const p={...old,id:old?.id||uid(),name:info.name||old?.name||z.meta.name||pkg.name.replace(/\.zip$/i,''),desc:info.desc??old?.desc??z.meta.description??'',logo,created:old?.created||Date.now(),ls:old?.ls||{},
+  v:{vid,ver:String(z.meta.version||'1.0.0'),entry:z.entry,pkg:pkg.id,size:z.total},prev:old?.v||null};
+ progress('Installing project',95);
+ await tx(['projects','packages','files'],o=>{files.forEach(([k,b])=>o('files').put(b,k));if(old?.prev)o('files').delete(range(old.prev.vid));o('projects').put(p);o('packages').put({...pkg,pid:p.id,version:p.v.ver})});
+ navigator.storage?.persist?.();return p}
+async function importZip(file){if(!/\.zip$/i.test(file.name))throw Error('Choose a .zip file');const z=await readZip(file);
+ const pkg={id:uid(),name:file.name,size:file.size,date:Date.now(),version:String(z.meta.version||''),blob:file};await put('packages',pkg);return pkg}
+const dataURL=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+
+/* Runtime: opaque-origin sandbox, assets inlined as data URLs, navigation and storage bridged */
+function shim(S){
+ const send=m=>parent.postMessage({wd:1,...m},'*'),rel=u=>!/^([a-z][\w+.-]*:|\/\/)/i.test(u),wait={};let n=0;
+ const store=(d,kind)=>{const save=()=>send({save:kind,data:d});return{getItem:k=>Object.hasOwn(d,k)?d[k]:null,setItem(k,v){d[k]=String(v);save()},removeItem(k){delete d[k];save()},clear(){for(const k in d)delete d[k];save()},key:i=>Object.keys(d)[i]??null,get length(){return Object.keys(d).length}}};
+ for(const k of['localStorage','sessionStorage'])Object.defineProperty(window,k,{value:store(S[k],k)});
+ const real=window.fetch;window.fetch=(u,o)=>{const s=typeof u==='string'?u:u instanceof URL?u.href:u.url;return rel(s)?new Promise(ok=>{wait[++n]=ok;send({get:s,id:n})}):real(u,o)};
+ addEventListener('message',e=>{if(e.source===parent&&wait[e.data.id]){wait[e.data.id](new Response(e.data.blob,{status:e.data.blob?200:404}));delete wait[e.data.id]}});
+ const jump=h=>document.getElementById(h.slice(1))?.scrollIntoView();
+ addEventListener('click',e=>{const a=e.target.closest?.('a[href]'),h=a?.getAttribute('href');if(!h||e.defaultPrevented||!rel(h))return;e.preventDefault();h[0]==='#'?jump(h):send({go:h})});
+ addEventListener('submit',e=>{const h=e.target.getAttribute('action');if(!e.defaultPrevented&&h&&rel(h)){e.preventDefault();send({go:h})}});
+ addEventListener('DOMContentLoaded',()=>S.hash&&jump(S.hash));
+}
+let R=null;
+const resolve=(base,ref)=>{try{const u=new URL(ref,'http://p/'+base.split('/').map(encodeURIComponent).join('/'));return u.host==='p'?{path:decodeURIComponent(u.pathname.slice(1))||R.p.v.entry,hash:u.hash}:null}catch{return null}};
+const file=path=>get('files',R.p.v.vid+'/'+path);
+async function asset(base,ref){if(!ref||/^([a-z]+:|\/\/|#)/i.test(ref))return ref;const r=resolve(base,ref),b=r&&await file(r.path);return b?await dataURL(b)+r.hash:ref}
+async function css(base,text,depth=0){
+ for(const m of[...text.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)["']?\s*\)?[^;]*;/g)]){const r=resolve(base,m[1]),b=r&&depth<5&&await file(r.path);if(b)text=text.replace(m[0],await css(r.path,await b.text(),depth+1))}
+ for(const m of[...text.matchAll(/url\(\s*(["']?)(?!data:)([^"')]+)\1\s*\)/g)])text=text.replace(m[0],`url("${await asset(base,m[2])}")`);return text}
+async function show(path,hash=''){
+ const b=await file(path);if(!b)return toast('Page not found in project: '+path);
+ if(!/\.html?$/i.test(path))return toast('Only HTML pages can be navigated to');
+ const d=new DOMParser().parseFromString(await b.text(),'text/html');d.querySelectorAll('base,meta[http-equiv=refresh]').forEach(x=>x.remove());
+ for(const l of d.querySelectorAll('link[rel~=stylesheet][href]')){const r=resolve(path,l.getAttribute('href')),f=!/^(https?:|\/\/)/.test(l.getAttribute('href'))&&r&&await file(r.path);if(f){const s=d.createElement('style');s.media=l.media;s.textContent=await css(r.path,await f.text());l.replaceWith(s)}}
+ for(const s of d.querySelectorAll('style:not([data-wd])'))s.textContent=await css(path,s.textContent);
+ for(const x of d.querySelectorAll('[style*="url("]'))x.setAttribute('style',await css(path,x.getAttribute('style')));
+ for(const x of d.querySelectorAll('[src],video[poster],link[rel~=icon]'))for(const a of['src','poster','href'])if(x.hasAttribute(a)&&x.tagName!=='IFRAME'){x.setAttribute(a,await asset(path,x.getAttribute(a)));x.removeAttribute('integrity')}
+ d.querySelectorAll('[srcset]').forEach(x=>x.removeAttribute('srcset'));
+ const s=d.createElement('script');s.textContent=`(${shim})(${JSON.stringify({localStorage:R.p.ls,sessionStorage:R.session,hash}).replace(/</g,'\\u003c')})`;d.head.prepend(s);
+ R.path=path;$('#run iframe').srcdoc='<!doctype html>'+d.documentElement.outerHTML}
+async function route(){
+ const id=location.hash.match(/^#run-(.+)/)?.[1],el=$('#run');
+ if(!id){el.hidden=true;el.querySelector('iframe').srcdoc='';R=null;return render()}
+ const p=await get('projects',id);if(!p){location.hash='';return}
+ R={p,session:{},history:[]};el.hidden=false;el.querySelector('b').textContent=p.name;await patch(id,x=>x.opened=Date.now());await show(p.v.entry)}
+addEventListener('message',async e=>{const m=e.data;if(!R||e.source!==$('#run iframe').contentWindow||!m?.wd)return;
+ if(m.go){const r=resolve(R.path,m.go);if(r){R.history.push(R.path);show(r.path,r.hash)}}
+ if(m.get){const r=resolve(R.path,m.get),blob=r&&await file(r.path);e.source.postMessage({id:m.id,blob},'*')}
+ if(m.save==='sessionStorage')R.session=m.data;
+ if(m.save==='localStorage'&&JSON.stringify(m.data).length<5e6){R.p.ls=m.data;patch(R.p.id,x=>x.ls=m.data)}});
+
+/* Interface */
+let timer;
+function toast(msg,action,fn){const t=$('#toast');t.innerHTML=`<span role="status">${esc(msg)}</span>`;if(action){const b=document.createElement('button');b.textContent=action;b.onclick=fn;t.append(b)}t.hidden=false;clearTimeout(timer);if(!action)timer=setTimeout(()=>t.hidden=true,4500)}
+function modal(title,body,ok='Save',danger){return new Promise(done=>{const d=document.createElement('dialog');d.innerHTML=`<form method="dialog"><h2 style="margin-top:0">${esc(title)}</h2>${body}<div class="row" style="justify-content:flex-end;margin-top:14px"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="pri ${danger?'del':''}" value="ok">${ok}</button></div></form>`;document.body.append(d);d.onclose=()=>{done(d.returnValue==='ok'&&Object.fromEntries(new FormData(d.firstChild)));d.remove()};d.showModal()})}
+const ask=(t,m,ok)=>modal(t,`<p>${esc(m)}</p>`,ok,true);
+async function busy(fn,okMsg){const d=document.createElement('dialog');d.innerHTML='<p role="status">Working</p><progress max="100"></progress>';d.oncancel=e=>e.preventDefault();document.body.append(d);d.showModal();
+ try{const r=await fn((m,n)=>{d.firstChild.textContent=m;d.lastChild.value=n});if(okMsg)toast(okMsg);return r}catch(e){toast(e.name==='QuotaExceededError'?'Storage is full. Remove unused packages and try again.':e.message)}finally{d.remove();render()}}
+const fields=(p={})=>`<label>Project name<input name="name" maxlength="60" value="${esc(p.name)}" required></label><label>Description<textarea name="desc" maxlength="240">${esc(p.desc)}</textarea></label><label>Logo (optional, under 1 MB)<input name="logo" type="file" accept="image/*"></label>`;
+const zipField='<label>ZIP package<input name="zip" type="file" accept=".zip,application/zip" required></label>';
+async function readLogo(f){if(!f?.size)return'';if(f.size>1e6||!f.type.startsWith('image/'))throw Error('Logo must be an image under 1 MB');return dataURL(f)}
+async function create(){const f=await modal('Create project',fields()+zipField,'Install');if(f)busy(async g=>{if(!f.name.trim())throw Error('Enter a project name');const logo=await readLogo(f.logo),pkg=await importZip(f.zip);return install(pkg,{name:f.name.trim(),desc:f.desc,logo},null,g)},'Project installed')}
+function pick(){const i=Object.assign(document.createElement('input'),{type:'file',accept:'.zip,application/zip',onchange:()=>addZip(i.files[0])});i.click()}
+const addZip=f=>f&&busy(g=>{g('Reading ZIP',30);return importZip(f)},'Package imported. Choose Install on the Packages page.');
+const save=(blob,name)=>{const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(blob),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+
+const A={create,pick,refresh:()=>{render();toast('Refreshed')},
+ open:id=>location.hash='run-'+id,
+ close:()=>location.hash='',
+ back:()=>R?.history.length?show(R.history.pop()):A.close(),
+ reload:()=>R&&show(R.path),
+ async edit(id){const p=await get('projects',id),f=await modal('Edit project',fields(p));if(f)busy(async()=>{const logo=await readLogo(f.logo);await patch(id,x=>{x.name=f.name.trim()||x.name;x.desc=f.desc;if(logo)x.logo=logo})},'Project saved')},
+ async update(id){const f=await modal('Update package',zipField,'Update');if(f)busy(async g=>install(await importZip(f.zip),{},id,g),'Project updated')},
+ async rollback(id){if(await ask('Restore previous version','The current version is kept so you can switch back.','Restore'))busy(()=>patch(id,p=>{if(p.prev)[p.v,p.prev]=[p.prev,p.v]}),'Version restored')},
+ async info(id){const p=await get('projects',id);await modal('Version details',`<p>Installed: ${esc(p.v.ver)}<br>Size: ${fmt(p.v.size)}<br>Entry: ${esc(p.v.entry)}<br>Previous: ${esc(p.prev?.ver||'None')}</p>`,'Done')},
+ async remove(id){const p=await get('projects',id),ks=(await all('packages')).filter(k=>k.pid===id);if(await ask('Delete '+p.name+'?','Its files, saved data and packages will be removed permanently.','Delete'))busy(()=>tx(['projects','packages','files'],o=>{[p.v,p.prev].forEach(v=>v&&o('files').delete(range(v.vid)));ks.forEach(k=>o('packages').delete(k.id));o('projects').delete(id)}),'Project deleted')},
+ async install(id){const k=await get('packages',id),ps=await all('projects');const f=await modal('Install '+k.name,`<label>Install into<select name="pid"><option value="">New project</option>${ps.map(p=>`<option value="${p.id}" ${p.id===k.pid?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`,'Install');if(f)busy(g=>install(k,{},f.pid||null,g),'Package installed')},
+ async download(id){const k=await get('packages',id);save(k.blob,k.name)},
+ async drop(id){if(await ask('Remove package?','The ZIP copy is removed. Installed files stay.','Remove'))busy(()=>tx(['packages'],o=>o('packages').delete(id)),'Package removed')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)Promise.resolve(A[b.dataset.a](b.dataset.id)).catch(x=>toast(x.message))});
+const btn=(a,label,id='',cls='')=>`<button data-a="${a}" data-id="${id}" class="${cls}">${label}</button>`;
+const card=(p,full)=>`<article class="card"><div class="id">${p.logo?`<img class="av" src="${esc(p.logo)}" alt="">`:`<span class="av">${esc(p.name[0].toUpperCase())}</span>`}<div><b>${esc(p.name)}</b><div class="muted">v${esc(p.v.ver)}, installed</div></div></div><p class="d">${esc(p.desc||'No description')}</p><span class="muted">Last opened: ${when(p.opened)}</span><div class="row">${btn('open','Open',p.id,'pri')}${full?btn('edit','Edit',p.id)+btn('update','Update',p.id)+btn('info','Version',p.id)+(p.prev?btn('rollback','Restore',p.id):'')+btn('remove','Delete',p.id,'del'):''}</div></article>`;
+const empty=`<div class="empty"><b>No projects yet</b><p class="muted">Upload a ZIP containing an HTML app to install your first project.</p>${btn('create',icon('plus')+'Create project','','pri')}</div>`;
+const recent=a=>a.sort((x,y)=>(y.opened||y.created)-(x.opened||x.created));
+
+/* Shell, theme, service worker */
+function theme(t){if(t)localStorage.setItem('wd-theme',t);t=localStorage.getItem('wd-theme')||'system';document.documentElement.dataset.theme=t==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;return t}
+matchMedia('(prefers-color-scheme: dark)').onchange=()=>theme();
+let prompter;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompter=e;render()});
+addEventListener('online',()=>toast('Back online'));addEventListener('offline',()=>toast('Offline. Installed projects still work.'));
+function boot(){
+ theme();document.body.insertAdjacentHTML('afterbegin',`<nav aria-label="Workdeck"><span class="brand"><img class="logo" src="/assets/logo.jpg" alt="">Workdeck</span>${['home','projects','packages','settings'].map(n=>`<a href="${n}.html" ${n===PAGE?'aria-current="page"':''}>${icon(n)}${n[0].toUpperCase()+n.slice(1)}</a>`).join('')}</nav><main><header><div><h1>${TITLE}</h1><p class="muted">${SUB}</p></div><div class="row">${ACTIONS.map(([a,i,l,c])=>btn(a,icon(i)+l,'',c)).join('')}<button data-a="refresh" aria-label="Refresh">${icon('refresh')}</button></div></header><div id="view"></div></main><section id="run" hidden><div><button data-a="back" aria-label="Back">${icon('back')}</button><b></b><button data-a="reload" aria-label="Reload project">${icon('refresh')}</button>${btn('close','Close')}</div><iframe title="Project" sandbox="allow-scripts allow-forms allow-modals allow-downloads"></iframe></section><div id="toast" hidden></div>`);
+ addEventListener('hashchange',route);route().catch(e=>toast(e.message));
+ navigator.serviceWorker?.register('/sw.js').then(r=>{const offer=()=>r.waiting&&navigator.serviceWorker.controller&&toast('A new version is ready','Update',()=>{navigator.serviceWorker.oncontrollerchange=()=>location.reload();r.waiting.postMessage('skip')});offer();r.onupdatefound=()=>r.installing.addEventListener('statechange',offer)}).catch(()=>toast('Offline support could not start'))}
+
+
+async function render(){const p=recent(await all('projects')),k=await all('packages'),e=await navigator.storage?.estimate?.();
+ $('#view').innerHTML=`<p>Welcome back. Everything here is stored on this device.</p><h2>Overview</h2><div class="grid">${[['Projects',p.length],['Packages',k.length],['Free storage',e?.quota?fmt(e.quota-e.usage):'Unavailable'],['Recently opened',p.find(x=>x.opened)?.name||'None yet']].map(([a,b])=>`<div class="card"><span class="muted">${a}</span><b>${esc(b)}</b></div>`).join('')}</div><h2>Recent projects</h2>${p.length?`<div class="grid">${p.slice(0,6).map(x=>card(x)).join('')}</div><p style="margin-top:12px"><a class="btn" href="projects.html">View all projects</a></p>`:empty}`}
+boot();
+</script></body></html>
