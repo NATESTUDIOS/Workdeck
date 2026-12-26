@@ -1,19 +1,25 @@
-<div align="center"><img src="./assets/logo.jpg" alt="Workdeck Logo" width="120">Workdeck
+<div align="center">
 
-Your apps. Your space. Your rules.
+<img src="./assets/logo.jpg" alt="Workdeck Logo" width="120">
 
-A private, local-first workspace for packaging, installing and running applications away from public exposure.
+# Workdeck
 
-""Status" (https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)" (https://github.com/natestudios/workdeck)
-""Platform" (https://img.shields.io/badge/Platform-PWA-blue?style=flat-square)" (https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
-""Architecture" (https://img.shields.io/badge/Architecture-Local--First-222222?style=flat-square)" (https://github.com/natestudios/workdeck)
-""License" (https://img.shields.io/badge/License-MIT-green?style=flat-square)" (LICENSE)
+### Your apps. Your space. Your rules.
 
-"Overview" (#overview) · "Features" (#features) · "How It Works" (#how-it-works) · "Architecture" (#architecture) · "Security" (#security) · "Roadmap" (#roadmap)
+**A private, local-first workspace for packaging, installing and running applications away from public exposure.**
 
-</div>---
+[![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)](https://github.com/natestudios/workdeck)
+[![Platform](https://img.shields.io/badge/Platform-PWA-blue?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps)
+[![Architecture](https://img.shields.io/badge/Architecture-Local--First-222222?style=flat-square)](https://github.com/natestudios/workdeck)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-Overview
+[Overview](#overview) · [Features](#features) · [How It Works](#how-it-works) · [Architecture](#architecture) · [Security](#security) · [Roadmap](#roadmap)
+
+</div>
+
+---
+
+## Overview
 
 Not every application needs to live on the internet.
 
@@ -25,9 +31,9 @@ Once installed, applications run locally through Workdeck without requiring thei
 
 Workdeck itself is a Progressive Web Application (PWA), while the applications it manages remain separate, locally stored projects.
 
-The idea is simple: keep your applications close, your distribution controlled, and unnecessary public exposure to a minimum.
+**The idea is simple: keep your applications close, your distribution controlled, and unnecessary public exposure to a minimum.**
 
-Why Workdeck?
+## Why Workdeck?
 
 Some applications handle sensitive operations, business information, financial activities and administrative responsibilities.
 
@@ -41,22 +47,22 @@ Rather than making every administrative interface publicly accessible, applicati
 
 This provides an additional layer of separation between public-facing services and private administrative interfaces.
 
-Workdeck was conceived with platforms like Paysol in mind, where protecting administrative access and reducing unnecessary exposure are particularly important.
+Workdeck was conceived with platforms like **Paysol** in mind, where protecting administrative access and reducing unnecessary exposure are particularly important.
 
-Core Philosophy
+## Core Philosophy
 
-- Private by design: Applications are distributed through controlled channels rather than exposed as public websites.
-- Local-first: Installed project files live on the user's device.
-- Independent projects: Every application maintains its own files, identity and runtime environment.
-- Simple distribution: Share a ZIP package instead of publishing an administrative website.
-- Offline-ready: The workspace and installed project files should remain accessible without an internet connection.
-- Lightweight: A minimal PWA with no unnecessary complexity.
+- **Private by design:** Applications are distributed through controlled channels rather than exposed as public websites.
+- **Local-first:** Installed project files live on the user's device.
+- **Independent projects:** Every application maintains its own files, identity and runtime environment.
+- **Simple distribution:** Share a ZIP package instead of publishing an administrative website.
+- **Offline-ready:** The workspace and installed project files should remain accessible without an internet connection.
+- **Lightweight:** A minimal PWA with no unnecessary complexity.
 
 ---
 
-Features
+## Features
 
-1. Project Management
+### 1. Project Management
 
 Create and manage multiple independent applications inside one workspace.
 
@@ -73,7 +79,7 @@ Project information includes:
 
 Users can create, edit, open, update and remove projects.
 
-2. ZIP Package Installation
+### 2. ZIP Package Installation
 
 Applications are distributed as ZIP packages.
 
@@ -89,7 +95,7 @@ Workdeck handles the installation process:
 
 The original directory structure and relative asset references should be preserved.
 
-3. Local Application Runtime
+### 3. Local Application Runtime
 
 Workdeck provides an environment for running installed HTML applications.
 
@@ -107,7 +113,7 @@ Applications retain their own internal navigation and functionality.
 
 Workdeck provides the outer workspace interface while keeping individual projects logically separated.
 
-4. Package Management
+### 4. Package Management
 
 Manage imported application packages from one location.
 
@@ -120,7 +126,7 @@ Planned capabilities include:
 - Remove unused packages.
 - Track installed versions.
 
-5. Offline Support
+### 5. Offline Support
 
 Workdeck is designed to operate offline after its initial successful installation.
 
@@ -130,24 +136,24 @@ Installed project files are stored locally, allowing users to access their appli
 
 Internet access remains necessary for applications that communicate with remote APIs or other online services.
 
-6. Responsive Workspace
+### 6. Responsive Workspace
 
 Workdeck is designed for different screen sizes.
 
-Desktop and large screens:
+**Desktop and large screens:**
 
 - Persistent vertical sidebar.
 - Spacious application workspace.
 - Responsive project grids.
 
-Mobile and small screens:
+**Mobile and small screens:**
 
 - Persistent bottom navigation.
 - Compact layouts.
 - Touch-friendly controls.
 - Reduced spacing and appropriately scaled components.
 
-7. Appearance
+### 7. Appearance
 
 A minimal monochromatic design system.
 
@@ -163,10 +169,11 @@ The interface prioritizes usability and speed over unnecessary decoration.
 
 ---
 
-How It Works
+## How It Works
 
 Workdeck separates the workspace from the applications installed inside it.
 
+```text
                  WORKDECK PWA
                  (Online Hosting)
                        |
@@ -196,17 +203,21 @@ Workdeck separates the workspace from the applications installed inside it.
           +------------+------------+
                        |
                 Local Runtime
+````
 
-Example: Installing Paysol Admin
+### Example: Installing Paysol Admin
 
 Imagine creating a project called PAYSOL.
 
 You provide:
 
-- Name: PAYSOL.
-- Logo: Paysol logo.
-- Description: Paysol administrative console.
-- Package: "paysol-admin.zip".
+* Name: PAYSOL.
+
+* Logo: Paysol logo.
+
+* Description: Paysol administrative console.
+
+* Package: `paysol-admin.zip`.
 
 Workdeck validates and extracts the package into local storage.
 
@@ -218,14 +229,13 @@ If a new version becomes available, you can import another ZIP package and updat
 
 The same process works for other applications.
 
----
-
-Architecture
+### Architecture
 
 Workdeck is intentionally built around a small number of files.
 
-Project Structure
+### Project Structure
 
+```text
 workdeck/
 │
 ├── index.html
@@ -246,21 +256,23 @@ workdeck/
 │   └── logo.jpg
 │
 └── README.md
+```
 
-HTML Pages
+### HTML Pages
 
 Each HTML page contains its own CSS and JavaScript internally.
 
 No separate CSS or JavaScript files are required for the Workdeck interface.
 
-File| Purpose
-"index.html"| Application splash screen and initialization
-"home.html"| Main workspace and overview
-"projects.html"| Project creation and management
-"packages.html"| ZIP package management
-"settings.html"| Application settings
+| File          | Purpose                                      |
+| ------------- | -------------------------------------------- |
+| index.html    | Application splash screen and initialization |
+| home.html     | Main workspace and overview                  |
+| projects.html | Project creation and management              |
+| packages.html | ZIP package management                       |
+| settings.html | Application settings                         |
 
-PWA Files
+### PWA Files
 
 manifest.json
 
@@ -270,82 +282,88 @@ sw.js
 
 Handles application-shell caching, offline access, cache versioning and service worker updates.
 
-Storage
+### Storage
 
 Workdeck uses browser storage technologies for local application management.
 
 The intended storage architecture includes:
 
-- IndexedDB for project metadata and package records.
-- OPFS for extracted project files where supported.
-- Appropriate fallback storage for compatible browsers.
+* IndexedDB for project metadata and package records.
+
+* OPFS for extracted project files where supported.
+
+* Appropriate fallback storage for compatible browsers.
 
 Large application files should not be stored in localStorage.
 
 The implementation must account for browser storage limits, permissions and persistence behavior.
 
----
-
-Security Philosophy
+### Security Philosophy
 
 Security is one of the primary reasons Workdeck exists.
 
 However, Workdeck should be understood as an additional security boundary, not a replacement for proper application security.
 
-Reduced Public Exposure
+### Reduced Public Exposure
 
 Applications installed through Workdeck do not need to have their HTML interfaces publicly hosted.
 
 This reduces the discoverability and public exposure of private application interfaces.
 
-Controlled Distribution
+### Controlled Distribution
 
 Application packages can be shared privately with intended users.
 
 Only trusted packages should be installed.
 
-Package Integrity
+### Package Integrity
 
 Future package verification should support cryptographic signatures.
 
 This allows Workdeck to verify that a package originates from a trusted publisher and has not been modified after signing.
 
-Local Isolation
+### Local Isolation
 
 Installed projects should have separate storage boundaries and restricted access to the Workdeck environment.
 
 Imported applications must not automatically gain access to other projects or internal workspace data.
 
-Backend Security Still Matters
+### Backend Security Still Matters
 
 Running an application locally does not automatically make its backend secure.
 
 Applications that perform sensitive operations must continue to implement:
 
-- Proper authentication.
-- Server-side authorization.
-- Secure session management.
-- HTTPS communication.
-- Input validation.
-- Rate limiting.
-- Audit logging.
-- Revocable administrative access.
+* Proper authentication.
+
+* Server-side authorization.
+
+* Secure session management.
+
+* HTTPS communication.
+
+* Input validation.
+
+* Rate limiting.
+
+* Audit logging.
+
+* Revocable administrative access.
 
 No private API credentials or backend secrets should be embedded in distributed HTML packages.
 
 Important: Local HTML and JavaScript can still be inspected or modified by someone with sufficient access to the device. Workdeck reduces unnecessary public exposure; it does not make client-side code secret or tamper-proof.
 
----
-
-Navigation
+### Navigation
 
 Workdeck uses a unified navigation system.
 
-Section| Description
-Home| Workspace overview and recently accessed projects
-Projects| Create, access and manage installed applications
-Packages| Import, install and update ZIP packages
-Settings| Appearance, storage and application preferences
+| Section  | Description                                       |
+| -------- | ------------------------------------------------- |
+| Home     | Workspace overview and recently accessed projects |
+| Projects | Create, access and manage installed applications  |
+| Packages | Import, install and update ZIP packages           |
+| Settings | Appearance, storage and application preferences   |
 
 The navigation remains persistent across the main workspace.
 
@@ -353,69 +371,86 @@ On desktop, it appears as a sidebar.
 
 On mobile, it becomes a bottom navigation bar.
 
----
-
-Technology
+### Technology
 
 Workdeck is built around standard web technologies.
 
-Technology| Purpose
-HTML5| Application structure
-CSS3| Responsive interface and styling
-JavaScript| Application functionality
-PWA| Installable application experience
-Service Workers| Offline application shell
-IndexedDB| Local metadata and storage
-OPFS| Local project file storage
-Web APIs| File access and application capabilities
+| Technology      | Purpose                                  |
+| --------------- | ---------------------------------------- |
+| HTML5           | Application structure                    |
+| CSS3            | Responsive interface and styling         |
+| JavaScript      | Application functionality                |
+| PWA             | Installable application experience       |
+| Service Workers | Offline application shell                |
+| IndexedDB       | Local metadata and storage               |
+| OPFS            | Local project file storage               |
+| Web APIs        | File access and application capabilities |
 
 The project prioritizes vanilla JavaScript and lightweight implementations.
 
 Avoid unnecessary frameworks and dependencies.
 
----
-
-Development Principles
+### Development Principles
 
 Workdeck follows a few important development principles:
 
-1. Keep the interface simple.
-2. Keep the application lightweight.
-3. Prioritize mobile responsiveness.
-4. Make every interactive element functional.
-5. Avoid unnecessary dependencies.
-6. Preserve installed projects during application updates.
-7. Treat imported packages as untrusted.
-8. Never expose sensitive backend credentials.
-9. Keep projects independent.
-10. Prioritize security and reliability over unnecessary features.
+* Keep the interface simple.
 
----
+* Keep the application lightweight.
 
-Roadmap
+* Prioritize mobile responsiveness.
+
+* Make every interactive element functional.
+
+* Avoid unnecessary dependencies.
+
+* Preserve installed projects during application updates.
+
+* Treat imported packages as untrusted.
+
+* Never expose sensitive backend credentials.
+
+* Keep projects independent.
+
+* Prioritize security and reliability over unnecessary features.
+
+### Roadmap
 
 The following roadmap describes the intended development direction.
 
-- [ ] Establish the Workdeck PWA shell.
-- [ ] Build the splash screen and initialization process.
-- [ ] Build the main workspace.
-- [ ] Implement responsive navigation.
-- [ ] Implement project creation.
-- [ ] Implement ZIP package importing.
-- [ ] Implement ZIP validation and safe extraction.
-- [ ] Implement local project storage.
-- [ ] Implement the local HTML application runtime.
-- [ ] Implement project isolation.
-- [ ] Implement package updates and version management.
-- [ ] Implement application settings.
-- [ ] Implement offline support.
-- [ ] Implement package signature verification.
-- [ ] Perform security and compatibility testing.
-- [ ] Prepare the first stable release.
+* Establish the Workdeck PWA shell.
 
----
+* Build the splash screen and initialization process.
 
-Limitations
+* Build the main workspace.
+
+* Implement responsive navigation.
+
+* Implement project creation.
+
+* Implement ZIP package importing.
+
+* Implement ZIP validation and safe extraction.
+
+* Implement local project storage.
+
+* Implement the local HTML application runtime.
+
+* Implement project isolation.
+
+* Implement package updates and version management.
+
+* Implement application settings.
+
+* Implement offline support.
+
+* Implement package signature verification.
+
+* Perform security and compatibility testing.
+
+* Prepare the first stable release.
+
+### Limitations
 
 Workdeck operates within the capabilities and restrictions of modern browsers.
 
@@ -423,64 +458,60 @@ Some functionality may differ across browsers and operating systems.
 
 In particular:
 
-- Browser storage can be cleared by users or removed under storage pressure.
-- OPFS availability and capabilities vary by browser.
-- Local application execution must respect browser origin and sandbox restrictions.
-- Some native device capabilities may not be available through a PWA.
-- Applications requiring online APIs still need an internet connection.
-- Local installations do not automatically synchronize between devices.
+* Browser storage can be cleared by users or removed under storage pressure.
+
+* OPFS availability and capabilities vary by browser.
+
+* Local application execution must respect browser origin and sandbox restrictions.
+
+* Some native device capabilities may not be available through a PWA.
+
+* Applications requiring online APIs still need an internet connection.
+
+* Local installations do not automatically synchronize between devices.
 
 Users should maintain backups of important project packages.
 
----
-
-Who Is Workdeck For?
+### Who Is Workdeck For?
 
 Workdeck is intended for developers, administrators, teams and individuals who need a controlled way to distribute and run private HTML applications.
 
 Potential use cases include:
 
-- Private administrative consoles.
-- Internal business tools.
-- Private dashboards.
-- Local productivity applications.
-- Restricted management interfaces.
-- Custom HTML-based utilities.
+* Private administrative consoles.
+
+* Internal business tools.
+
+* Private dashboards.
+
+* Local productivity applications.
+
+* Restricted management interfaces.
+
+* Custom HTML-based utilities.
 
 It is particularly useful when an application does not need to be publicly discoverable or hosted as an ordinary website.
 
----
-
-Contributing
+### Contributing
 
 Contributions, suggestions and improvements are welcome.
 
 If you find a bug or have an idea that aligns with Workdeck's goals:
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test your implementation.
-5. Submit a pull request.
+* Fork the repository.
+
+* Create a feature branch.
+
+* Make your changes.
+
+* Test your implementation.
+
+* Submit a pull request.
 
 For significant changes, consider opening an issue first to discuss the proposed implementation.
 
 Please prioritize lightweight solutions, browser compatibility, security and maintainability.
 
----
+### License
 
-License
-
-This project is distributed under the MIT License, subject to the terms in the repository's "LICENSE" file.
-
----
-
-<div align="center"><img src="./assets/logo.jpg" alt="Workdeck" width="72">Workdeck
-
-Your apps. Your space. Your rules.
-
-Built to keep private applications private.
-
-"GitHub Repository" (https://github.com/natestudios/workdeck)
-
-</div>
+This project is distributed under the MIT License, subject to the terms in the repository's `LICENSE` file.
