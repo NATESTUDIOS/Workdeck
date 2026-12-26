@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/logo.jpg" alt="Workdeck Logo" width="120">
+<img src="./public/assets/logo.jpg" alt="Workdeck Logo" width="120">
 
 # Workdeck
 
